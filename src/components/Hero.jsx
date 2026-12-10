@@ -2,12 +2,14 @@
 import { lazy, Suspense, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Code2 } from "lucide-react";
+import useIdleOnVisible from "../hooks/useIdleOnVisible";
 
 const FloatingScene = lazy(() => import("./FloatingScene"));
 
 export default function Hero() {
   const sceneRef = useRef(null);
   const sceneInView = useInView(sceneRef, { margin: "120px" });
+  const sceneReady = useIdleOnVisible(sceneInView);
   const reducedMotion = useReducedMotion();
 
   return (
@@ -83,7 +85,7 @@ export default function Hero() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 1, delay: 0.2 }}
       >
-        {sceneInView && (
+        {sceneInView && sceneReady && (
           <Suspense fallback={null}>
             <FloatingScene reducedMotion={Boolean(reducedMotion)} />
           </Suspense>

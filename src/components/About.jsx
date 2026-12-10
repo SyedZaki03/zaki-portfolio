@@ -12,6 +12,7 @@ import {
   Database,
   Globe,
 } from "lucide-react";
+import useIdleOnVisible from "../hooks/useIdleOnVisible";
 
 import "./About.css";
 
@@ -59,6 +60,7 @@ const orbitItems = [
 export default function About() {
   const sceneRef = useRef(null);
   const sceneInView = useInView(sceneRef, { margin: "100px" });
+  const sceneReady = useIdleOnVisible(sceneInView);
   const reducedMotion = useReducedMotion();
 
   return (
@@ -174,7 +176,7 @@ export default function About() {
             <div className="about-stage-ring stage-ring-two" />
 
             <Suspense fallback={null}>
-              {sceneInView && (
+              {sceneInView && sceneReady && (
                 <AboutScene reducedMotion={Boolean(reducedMotion)} />
               )}
             </Suspense>

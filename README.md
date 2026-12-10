@@ -1,0 +1,33 @@
+# Syed M. Zaki Ul Hassan - Portfolio
+
+A personal portfolio for an AI and Full-Stack Developer. The site is built with
+React and Vite and includes interactive Three.js scenes, responsive sections,
+and a persistent dark/light theme.
+
+## Requirements
+
+- Node.js `^20.19.0` or `>=22.12.0`, plus npm
+
+## Local development
+
+```sh
+npm ci
+npm run dev
+```
+
+## Checks
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The production build is written to `dist/`.
+
+## Static deployment
+
+Deploy the project with a static host that supports Vite. Use `npm run build`
+as the build command and `dist` as the output directory. The portfolio uses
+in-page anchor navigation and does not require server-side routes or
+environment variables.

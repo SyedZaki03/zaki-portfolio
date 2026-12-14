@@ -125,7 +125,7 @@ export default function About() {
             </motion.span>
 
             <motion.h3 {...revealProps(reducedMotion, 0.18)}>
-              Syed M.
+              Syed
               <br />
               Zaki Ul Hassan<span>.</span>
             </motion.h3>

@@ -35,7 +35,7 @@ function App() {
       <footer className="site-footer">
         <div className="footer-identity">
           <a href="#home" className="logo">
-            Syed M. Zaki Ul Hassan<span>.</span>
+            Syed Zaki Ul Hassan<span>.</span>
           </a>
           <span>AI &amp; Full-Stack Developer</span>
         </div>
@@ -59,7 +59,7 @@ function App() {
 
         <div className="footer-meta">
           <span>
-            &copy; {currentYear} Syed M. Zaki Ul Hassan. All rights
+            &copy; {currentYear} Syed Zaki Ul Hassan. All rights
             reserved.
           </span>
           <a href="#home" className="back-to-top">

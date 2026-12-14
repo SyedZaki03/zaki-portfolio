@@ -36,7 +36,7 @@ export default function Navbar() {
       }}
     >
       <a href="#home" className="logo">
-        SYED M. ZAKI UL HASSAN<span>.</span>
+        SYED ZAKI UL HASSAN<span>.</span>
       </a>
 
       <nav

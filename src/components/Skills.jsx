@@ -1,19 +1,19 @@
-
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  Monitor,
-  Server,
-  Database,
   BrainCircuit,
   Code2,
-  Terminal,
-  ArrowUpRight,
+  Database,
+  Monitor,
+  Server,
   Sparkles,
+  Terminal,
 } from "lucide-react";
+import "./Skills.css";
 
 const skillGroups = [
   {
     number: "01",
+    slug: "frontend",
     title: "Frontend Development",
     description: "Creating responsive, modern and engaging user interfaces.",
     icon: Monitor,
@@ -21,6 +21,7 @@ const skillGroups = [
   },
   {
     number: "02",
+    slug: "backend",
     title: "Backend Development",
     description: "Building application logic, server-side systems and APIs.",
     icon: Server,
@@ -28,170 +29,166 @@ const skillGroups = [
   },
   {
     number: "03",
-    title: "Database Management",
-    description: "Organizing, storing and managing application data.",
-    icon: Database,
-    skills: ["MongoDB", "MySQL", "PostgreSQL", "Firebase"],
-  },
-  {
-    number: "04",
+    slug: "ai",
     title: "AI & Machine Learning",
     description: "Exploring intelligent systems and language processing.",
     icon: BrainCircuit,
     skills: ["Python", "Machine Learning", "NLP", "Hugging Face"],
   },
   {
+    number: "04",
+    slug: "databases",
+    title: "Databases",
+    description: "Organizing, storing and managing application data.",
+    icon: Database,
+    skills: ["MongoDB", "MySQL", "PostgreSQL", "Firebase"],
+  },
+  {
     number: "05",
-    title: "Development Tools",
+    slug: "tools",
+    title: "Tools & Technologies",
     description: "Tools and platforms used throughout my development workflow.",
     icon: Terminal,
     skills: ["Git", "GitHub", "VS Code", "Postman"],
-  },
-  {
-    number: "06",
-    title: "Core Concepts",
-    description: "Fundamentals behind software engineering and problem solving.",
-    icon: Code2,
-    skills: [
-      "OOP",
-      "Data Structures",
-      "Algorithms",
-      "Software Engineering",
-    ],
+    foundations: ["OOP", "Data Structures", "Algorithms", "Software Engineering"],
   },
 ];
 
-const orbitLabels = [
-  { text: "AI", className: "orbit-label-one" },
-  { text: "MERN", className: "orbit-label-two" },
-  { text: "NLP", className: "orbit-label-three" },
-  { text: "PYTHON", className: "orbit-label-four" },
-  { text: "REACT", className: "orbit-label-five" },
-  { text: "BUILD", className: "orbit-label-six" },
-];
+function revealProps(reducedMotion, delay = 0, distance = 24) {
+  if (reducedMotion) return { initial: false };
+
+  return {
+    initial: { opacity: 0, y: distance },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.16 },
+    transition: {
+      duration: 0.68,
+      delay,
+      ease: [0.2, 0.7, 0.25, 1],
+    },
+  };
+}
+
+function SkillsMap() {
+  return (
+    <div className="skills-map" aria-hidden="true">
+      <svg className="skills-map-links" viewBox="0 0 360 260" fill="none">
+        <path d="M180 130 180 38M180 130 286 82M180 130 252 220M180 130 82 220M180 130 72 80" />
+      </svg>
+      <div className="skills-map-hub">
+        <Code2 size={26} strokeWidth={1.6} />
+      </div>
+      {skillGroups.map((group, index) => {
+        const Icon = group.icon;
+
+        return (
+          <span
+            className={`skills-map-node skills-map-node-${index + 1}`}
+            key={group.slug}
+          >
+            <Icon size={17} strokeWidth={1.7} />
+          </span>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Skills() {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <section className="skills-section section-container" id="skills">
+    <section className="skills-showcase section-container" id="skills">
       <motion.div
-        className="section-heading"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        className="skills-heading"
+        {...revealProps(reducedMotion)}
       >
-        <span className="section-label">MY TECH STACK</span>
-
-        <h2>
-          Technical <span>Skills.</span>
-        </h2>
-
+        <div className="skills-heading-copy">
+          <span className="skills-eyebrow">
+            <span aria-hidden="true" />
+            TECHNICAL ARSENAL / 05
+          </span>
+          <h2>
+            Engineering
+            <br />
+            <span>capabilities.</span>
+          </h2>
+        </div>
         <p>
-          Technologies, tools and concepts I use to build
-          meaningful digital experiences.
+          Technologies, tools and concepts I use to build meaningful digital
+          experiences.
         </p>
       </motion.div>
 
-      <div className="skills-stack">
+      <div className="skills-grid">
         {skillGroups.map((group, index) => {
           const Icon = group.icon;
 
           return (
-            <article
-              className="skill-stack-card glass-card"
-              key={group.number}
-              style={{ "--card-index": index }}
+            <motion.article
+              className={`skills-tile skills-tile-${group.slug}`}
+              key={group.slug}
+              {...revealProps(reducedMotion, index * 0.07, 22)}
+              whileHover={reducedMotion ? undefined : { y: -4 }}
             >
-              <div className="skill-card-number">
-                {group.number} <span>/ 06</span>
+              <div className="skills-tile-top">
+                <span className="skills-tile-index">
+                  {group.number} <i>/ 05</i>
+                </span>
+                <span className="skills-tile-icon">
+                  <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+                </span>
               </div>
 
-              <div className="skill-stack-content">
-                <div className="skill-showcase-icon">
-                  <Icon size={32} />
-                </div>
+              <h3>{group.title}</h3>
+              <p className="skills-tile-description">{group.description}</p>
 
-                <div className="skill-stack-info">
-                  <h3>{group.title}</h3>
-                  <p>{group.description}</p>
+              <ul className="skills-tags" aria-label={`${group.title} skills`}>
+                {group.skills.map((skill) => (
+                  <li className="skills-tag" key={skill}>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
 
-                  <div className="skill-tags">
-                    {group.skills.map((skill) => (
-                      <span className="skill-tag" key={skill}>
+              {group.foundations && (
+                <div className="skills-foundations">
+                  <span className="skills-foundations-label">
+                    CORE CONCEPTS
+                  </span>
+                  <ul className="skills-tags" aria-label="Core concepts">
+                    {group.foundations.map((skill) => (
+                      <li className="skills-tag" key={skill}>
                         {skill}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
-
-                <ArrowUpRight
-                  className="skill-stack-arrow"
-                  size={26}
-                />
-              </div>
-
-              <div className="skill-stack-decoration">
-                {group.number}
-              </div>
-            </article>
+              )}
+            </motion.article>
           );
         })}
       </div>
 
-      {/* ANIMATED SKILLS FINALE */}
-
       <motion.div
-        className="skills-finale"
-        initial={{ opacity: 0, y: 60 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.9 }}
+        className="skills-learning"
+        {...revealProps(reducedMotion, 0.08, 20)}
       >
-        <div className="finale-copy">
-          <span className="section-label">
-            <Sparkles size={15} />
+        <div className="skills-learning-copy">
+          <span className="skills-learning-eyebrow">
+            <Sparkles size={14} aria-hidden="true" />
             BEYOND THE TECH STACK
           </span>
-
           <h3>
             Always Learning.
             <span> Always Building.</span>
           </h3>
-
           <p>
-            Technology never stands still, and neither do I.
-            Every project is another opportunity to experiment,
-            create, and grow.
+            Technology never stands still, and neither do I. Every project is
+            another opportunity to experiment, create, and grow.
           </p>
         </div>
-
-        <div className="tech-universe">
-          <div className="universe-glow" />
-
-          <div className="orbit orbit-outer" />
-          <div className="orbit orbit-middle" />
-          <div className="orbit orbit-inner" />
-
-          <div className="universe-core">
-            <div className="core-glow" />
-            <span>ZAKI</span>
-            <small>.DEV</small>
-          </div>
-
-          {orbitLabels.map((item) => (
-            <div
-              className={`orbit-label ${item.className}`}
-              key={item.text}
-            >
-              {item.text}
-            </div>
-          ))}
-
-          <span className="universe-particle particle-one" />
-          <span className="universe-particle particle-two" />
-          <span className="universe-particle particle-three" />
-          <span className="universe-particle particle-four" />
-        </div>
+        <SkillsMap />
       </motion.div>
     </section>
   );

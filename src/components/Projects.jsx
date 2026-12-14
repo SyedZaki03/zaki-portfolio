@@ -1,13 +1,11 @@
-
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
-  Code2,
   ArrowUpRight,
   BrainCircuit,
-  CarFront,
-  ShoppingBag,
-  Sparkles,
   Bot,
+  CarFront,
+  Code2,
+  Sparkles,
 } from "lucide-react";
 import "./Projects.css";
 
@@ -15,7 +13,7 @@ const projects = [
   {
     number: "01",
     name: "ACINA",
-    subtitle: "AI CONTRACT INTELLIGENCE",
+    subtitle: "AI CONTRACT INTELLIGENCE AND NEGOTIATION ASSISTANT",
     category: "AI / FULL-STACK",
     description:
       "An academic project exploring AI-assisted contract workflows. It combines a React dashboard and Express API with PDF text extraction, MongoDB persistence, BERT-based classification, and Groq-powered contract chat.",
@@ -30,13 +28,14 @@ const projects = [
     ],
     icon: BrainCircuit,
     theme: "acina",
-    featured: "AI POWERED",
+    featured: "CONTRACT INTELLIGENCE",
+    visualLabel: "PDF EXTRACTION / BERT CLASSIFICATION / GROQ CHAT",
     github: "https://github.com/SyedZaki03/ACINA",
   },
   {
     number: "02",
     name: "JARVIS",
-    subtitle: "PERSONAL AI ASSISTANT",
+    subtitle: "AI-POWERED PERSONAL ASSISTANT",
     category: "AI / AUTOMATION",
     description:
       "A local-first Windows assistant connecting a React dashboard and FastAPI backend to Ollama. It brings together developer and computer tools, optional voice and vision, local memory, and approval-gated actions.",
@@ -50,7 +49,8 @@ const projects = [
     ],
     icon: Bot,
     theme: "jarvis",
-    featured: "INTELLIGENT AI",
+    featured: "LOCAL-FIRST AI",
+    visualLabel: "OLLAMA / LOCAL MEMORY / APPROVAL-GATED ACTIONS",
     github: "https://github.com/SyedZaki03/JARVIS",
   },
   {
@@ -71,177 +71,238 @@ const projects = [
     icon: CarFront,
     theme: "carrental",
     featured: "MERN STACK",
+    visualLabel: "CARS / USERS / BOOKINGS",
     github: "https://github.com/SyedZaki03/Car-Rental-System",
-  },
-  {
-    number: "04",
-    name: "Web Bazaar",
-    subtitle: "E-COMMERCE PLATFORM",
-    category: "FULL-STACK DEVELOPMENT",
-    description:
-      "A MERN e-commerce project presented as a dedicated digital storefront. Its repository is coming soon, so implementation details and a live demo are not yet available.",
-    technologies: [
-      "MongoDB",
-      "Express.js",
-      "React",
-      "Node.js",
-    ],
-    icon: ShoppingBag,
-    theme: "webbazaar",
-    featured: "E-COMMERCE",
-    github: null,
   },
 ];
 
-export default function Projects() {
+function revealProps(reducedMotion, delay = 0, distance = 24) {
+  if (reducedMotion) return { initial: false };
+
+  return {
+    initial: { opacity: 0, y: distance },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.16 },
+    transition: {
+      duration: 0.72,
+      delay,
+      ease: [0.2, 0.7, 0.25, 1],
+    },
+  };
+}
+
+function updateSpotlight(event) {
+  if (event.pointerType === "touch") return;
+
+  const bounds = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty(
+    "--spotlight-x",
+    `${event.clientX - bounds.left}px`
+  );
+  event.currentTarget.style.setProperty(
+    "--spotlight-y",
+    `${event.clientY - bounds.top}px`
+  );
+}
+
+function ProjectVisual({ project }) {
+  const Icon = project.icon;
+
   return (
-    <section
-      className="projects-section section-container"
-      id="projects"
+    <div
+      className={`project-visual project-visual-${project.theme}`}
+      aria-hidden="true"
     >
+      <div className="project-visual-grid" />
+      <div className="project-visual-glow" />
+      <div className="project-visual-orbit project-orbit-one" />
+      <div className="project-visual-orbit project-orbit-two" />
+
+      <div className="project-visual-topline">
+        <span className="project-visual-mark">
+          <Icon size={15} strokeWidth={1.8} />
+          {project.name === "Car Rental System" ? "MERN / SYSTEM" : project.name}
+        </span>
+        <span>0{Number(project.number)} — 03</span>
+      </div>
+
+      {project.theme === "acina" && (
+        <div className="project-art project-art-acina">
+          <div className="acina-document">
+            <div className="acina-document-heading">
+              <span>CONTRACT / PDF</span>
+              <span className="acina-document-type">TEXT</span>
+            </div>
+            <div className="acina-document-lines">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="acina-classification">
+              <span>CLASSIFICATION</span>
+              <strong>BERT <i>/</i> NLP</strong>
+            </div>
+            <div className="acina-chat">
+              <span>CONTRACT CHAT</span>
+              <div>
+                <span />
+                <span />
+                <span />
+              </div>
+              <small>GROQ POWERED</small>
+            </div>
+          </div>
+          <div className="acina-scan-line" />
+        </div>
+      )}
+
+      {project.theme === "jarvis" && (
+        <div className="project-art project-art-jarvis">
+          <div className="jarvis-radar">
+            <span className="jarvis-radar-ring jarvis-radar-ring-one" />
+            <span className="jarvis-radar-ring jarvis-radar-ring-two" />
+            <span className="jarvis-radar-sweep" />
+            <div className="jarvis-core">
+              <Icon size={45} strokeWidth={1.35} />
+            </div>
+            <span className="jarvis-node jarvis-node-tools">TOOLS</span>
+            <span className="jarvis-node jarvis-node-memory">MEMORY</span>
+            <span className="jarvis-node jarvis-node-approval">APPROVAL</span>
+          </div>
+        </div>
+      )}
+
+      {project.theme === "carrental" && (
+        <div className="project-art project-art-carrental">
+          <div className="car-visual-orbit" />
+          <div className="car-visual-orbit car-visual-orbit-two" />
+          <div className="car-visual-icon">
+            <Icon size={112} strokeWidth={1.15} />
+          </div>
+          <div className="car-entity car-entity-cars">CARS</div>
+          <div className="car-entity car-entity-users">USERS</div>
+          <div className="car-entity car-entity-bookings">BOOKINGS</div>
+        </div>
+      )}
+
+      <div className="project-visual-footer">
+        <span>{project.visualLabel}</span>
+        <span>PROJECT / {project.number}</span>
+      </div>
+      <span className="project-visual-coordinate">{project.number} : 03</span>
+    </div>
+  );
+}
+
+export default function Projects() {
+  const reducedMotion = useReducedMotion();
+  const projectCount = String(projects.length).padStart(2, "0");
+
+  return (
+    <section className="projects-section section-container" id="projects">
       <motion.div
-        className="section-heading"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        className="projects-heading"
+        {...revealProps(reducedMotion)}
       >
-        <span className="section-label">SELECTED WORK</span>
-
-        <h2>
-          Featured <span>Projects.</span>
-        </h2>
-
+        <div className="projects-heading-copy">
+          <span className="projects-eyebrow">
+            <span aria-hidden="true" />
+            SELECTED WORK / 01—03
+          </span>
+          <h2>
+            Featured
+            <br />
+            <span>Projects.</span>
+          </h2>
+        </div>
         <p>
-          A selection of projects where I've explored ideas,
-          developed solutions, and put my skills into practice.
+          A selection of projects where I&apos;ve explored ideas, developed
+          solutions, and put my skills into practice.
         </p>
       </motion.div>
 
-      <div className="projects-stack">
-        {projects.map((project, index) => {
-          const Icon = project.icon;
+      <div className="projects-gallery">
+        {projects.map((project, index) => (
+          <motion.article
+            className={`project-card project-${project.theme}${index % 2 ? " project-card-reverse" : ""}`}
+            key={project.number}
+            onPointerMove={updateSpotlight}
+            {...revealProps(reducedMotion, index * 0.08, 26)}
+            whileHover={reducedMotion ? undefined : { y: -4 }}
+          >
+            <div className="project-card-top">
+              <span className="project-number">
+                <span>{project.number}</span>
+                <i>/</i>
+                {projectCount}
+              </span>
+              <span className="project-category">{project.category}</span>
+            </div>
 
-          return (
-            <article
-              className={`project-card project-${project.theme}`}
-              key={project.number}
-              style={{ "--project-index": index }}
-            >
-              <div className="project-card-top">
-                <span className="project-number">
-                  {project.number} <span>/ 04</span>
+            <div className="project-card-layout">
+              <div className="project-information">
+                <span className="project-featured">
+                  <Sparkles size={13} aria-hidden="true" />
+                  {project.featured}
                 </span>
 
-                <span className="project-category">
-                  {project.category}
-                </span>
-              </div>
-
-              <div className="project-card-layout">
-                <div className="project-information">
-                  <span className="project-featured">
-                    <Sparkles size={13} />
-                    {project.featured}
-                  </span>
-
-                  <h3>{project.name}</h3>
-
-                  <span className="project-subtitle">
-                    {project.subtitle}
-                  </span>
-
-                  <p className="project-description">
-                    {project.description}
-                  </p>
-
-                  <div className="project-technologies">
-                    {project.technologies.map((technology) => (
-                      <span key={technology}>
-                        {technology}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="project-actions">
-                    {project.github ? (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-link primary-project-link"
-                        aria-label={`View ${project.name} GitHub repository`}
-                      >
-                        <Code2 size={18} />
-                        GitHub Repository
-                        <ArrowUpRight size={17} />
-                      </a>
-                    ) : (
-                      <span
-                        className="project-link project-link-disabled"
-                        aria-label={`${project.name} repository coming soon`}
-                      >
-                        <Code2 size={18} />
-                        Repository coming soon
-                      </span>
-                    )}
-                  </div>
-                </div>
+                <h3>{project.name}</h3>
+                <span className="project-subtitle">{project.subtitle}</span>
+                <p className="project-description">{project.description}</p>
 
                 <div
-                  className={`project-visual ${project.theme}-visual`}
-                  aria-hidden="true"
+                  className="project-technologies"
+                  role="list"
+                  aria-label="Technology stack"
                 >
-                  <div className="project-visual-grid" />
+                  {project.technologies.map((technology) => (
+                    <span role="listitem" key={technology}>
+                      {technology}
+                    </span>
+                  ))}
+                </div>
 
-                  <div className="project-visual-glow" />
-
-                  <div className="project-visual-orbit orbit-a" />
-                  <div className="project-visual-orbit orbit-b" />
-
-                  <div className="project-icon-container">
-                    <Icon size={76} strokeWidth={1.2} />
-                  </div>
-
-                  <span className="visual-label">
-                    {project.name.toUpperCase()}
-                  </span>
-
-                  <span className="visual-coordinate">
-                    PROJECT_{project.number}
-                  </span>
-
-                  <div className="visual-decoration visual-dot-one" />
-                  <div className="visual-decoration visual-dot-two" />
-                  <div className="visual-decoration visual-dot-three" />
+                <div className="project-actions">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link primary-project-link"
+                    aria-label={`View ${project.name} GitHub repository`}
+                  >
+                    <Code2 size={17} aria-hidden="true" />
+                    GitHub Repository
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
                 </div>
               </div>
 
-              <div className="project-card-bottom">
-                <span>SYED M. ZAKI UL HASSAN</span>
-                <span>PROJECT {project.number} — 04</span>
-              </div>
-            </article>
-          );
-        })}
+              <ProjectVisual project={project} />
+            </div>
+
+            <div className="project-card-bottom">
+              <span>SYED M. ZAKI UL HASSAN</span>
+              <span>
+                PROJECT {project.number} <i>/</i> {projectCount}
+              </span>
+            </div>
+          </motion.article>
+        ))}
       </div>
 
       <motion.div
         className="projects-ending"
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        {...revealProps(reducedMotion, 0.08, 24)}
       >
         <span className="section-label">MORE TO COME</span>
-
         <h3>
           Ideas become <span>reality.</span>
         </h3>
-
         <p>
-          Every project is another step in my journey as a developer.
-          More experiments, more solutions, and more things to build.
+          Every project is another step in my journey as a developer. More
+          experiments, more solutions, and more things to build.
         </p>
       </motion.div>
     </section>

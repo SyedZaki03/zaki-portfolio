@@ -35,19 +35,15 @@ function FloatingCore({ reducedMotion }) {
     <>
       <ambientLight intensity={0.8} />
 
-      <pointLight
-        position={[3, 3, 4]}
-        intensity={25}
-        color="#38bdf8"
-      />
+      <pointLight position={[3, 3, 4]} intensity={18} color="#38bdf8" />
 
-      <pointLight
-        position={[-3, -2, 3]}
-        intensity={18}
-        color="#a78bfa"
-      />
+      <pointLight position={[-3, -2, 3]} intensity={13} color="#a78bfa" />
 
-      <Float speed={2} rotationIntensity={0.4} floatIntensity={0.8}>
+      <Float
+        speed={reducedMotion ? 0 : 2}
+        rotationIntensity={0.4}
+        floatIntensity={0.8}
+      >
         <group ref={coreRef}>
           <mesh>
             <icosahedronGeometry args={[1.25, 4]} />
@@ -94,7 +90,7 @@ function FloatingCore({ reducedMotion }) {
         </mesh>
       </group>
 
-      <Float speed={3} floatIntensity={1.3}>
+      <Float speed={reducedMotion ? 0 : 3} floatIntensity={1.3}>
         <mesh ref={shapeRef} position={[2, 1.35, 0.2]}>
           <octahedronGeometry args={[0.28, 0]} />
           <meshStandardMaterial
@@ -107,7 +103,7 @@ function FloatingCore({ reducedMotion }) {
         </mesh>
       </Float>
 
-      <Float speed={2.5} floatIntensity={1.2}>
+      <Float speed={reducedMotion ? 0 : 2.5} floatIntensity={1.2}>
         <mesh position={[-2, -1.25, 0.3]}>
           <dodecahedronGeometry args={[0.28, 0]} />
           <meshStandardMaterial
@@ -121,9 +117,9 @@ function FloatingCore({ reducedMotion }) {
       </Float>
 
       <Sparkles
-        count={100}
+        count={56}
         scale={6}
-        size={2}
+        size={1.8}
         speed={reducedMotion ? 0 : 0.35}
         opacity={0.7}
         color="#7dd3fc"
@@ -132,21 +128,24 @@ function FloatingCore({ reducedMotion }) {
   );
 }
 
-export default function AboutScene({ reducedMotion = false }) {
+export default function AboutScene({
+  isInView = true,
+  reducedMotion = false,
+}) {
   return (
     <Canvas
       aria-hidden="true"
       camera={{ position: [0, 0, 7], fov: 42 }}
-      dpr={[1, 1.25]}
-      frameloop={reducedMotion ? "demand" : "always"}
-      gl={{ alpha: true, antialias: true }}
+      dpr={[1, 1.1]}
+      frameloop={reducedMotion || !isInView ? "demand" : "always"}
+      gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
     >
       <FloatingCore reducedMotion={reducedMotion} />
 
       <OrbitControls
         enableZoom={false}
         enablePan={false}
-        enableDamping
+        enableDamping={!reducedMotion}
         dampingFactor={0.05}
         rotateSpeed={0.45}
       />

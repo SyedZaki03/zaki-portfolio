@@ -67,9 +67,9 @@ export default function Navbar() {
           title="Toggle theme"
         >
           {theme === "dark" ? (
-            <Sun size={20} />
+            <Sun size={19} aria-hidden="true" />
           ) : (
-            <Moon size={20} />
+            <Moon size={19} aria-hidden="true" />
           )}
         </button>
 
@@ -80,9 +80,13 @@ export default function Navbar() {
           onClick={() => setMenuOpen((isOpen) => !isOpen)}
           aria-controls="primary-navigation"
           aria-expanded={menuOpen}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
         >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          {menuOpen ? (
+            <X size={19} aria-hidden="true" />
+          ) : (
+            <Menu size={19} aria-hidden="true" />
+          )}
         </button>
       </div>
     </header>

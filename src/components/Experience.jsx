@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, MapPin } from "lucide-react";
+import "./Experience.css";
 
 const experiences = [
   {
@@ -40,74 +41,103 @@ const experiences = [
   },
 ];
 
+function revealProps(reducedMotion, delay = 0, distance = 24) {
+  if (reducedMotion) return { initial: false };
+
+  return {
+    initial: { opacity: 0, y: distance },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.16 },
+    transition: {
+      duration: 0.68,
+      delay,
+      ease: [0.2, 0.7, 0.25, 1],
+    },
+  };
+}
+
 export default function Experience() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
-      className="experience-section section-container"
+      className="experience-journey section-container"
       id="experience"
     >
-      <motion.div
-        className="section-heading"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+      <motion.header
+        className="journey-heading"
+        {...revealProps(reducedMotion)}
       >
-        <span className="section-label">PROFESSIONAL EXPERIENCE</span>
-
-        <h2>
-          Experience.
-        </h2>
-
+        <div className="journey-heading-copy">
+          <span className="journey-eyebrow">
+            <span aria-hidden="true" />
+            CAREER / 06
+            <i aria-hidden="true" />
+            PROFESSIONAL EXPERIENCE
+          </span>
+          <h2>
+            Experience<span>.</span>
+          </h2>
+        </div>
         <p>Internship experience across software and web development.</p>
-      </motion.div>
+      </motion.header>
 
-      <div className="experience-timeline">
+      <ol className="career-timeline" aria-label="Professional experience">
         {experiences.map((experience, index) => (
-          <motion.article
-            className="experience-card"
+          <motion.li
+            className="experience-entry"
             key={experience.company}
-            initial={{ opacity: 0, y: 28 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: index * 0.1 }}
+            {...revealProps(reducedMotion, index * 0.1, 24)}
+            whileHover={reducedMotion ? undefined : { y: -3 }}
           >
-            <span className="experience-marker" aria-hidden="true" />
-
-            <div className="experience-card-heading">
-              <div className="experience-title">
-                <span className="experience-card-index">
-                  {experience.number} / INTERNSHIP
-                </span>
-                <h3>{experience.position}</h3>
-                <p>{experience.company}</p>
-              </div>
-
-              <span className="experience-duration">
-                <CalendarDays size={15} aria-hidden="true" />
+            <div className="experience-entry-meta">
+              <span className="experience-entry-number">
+                {experience.number} <i>/ 03</i>
+              </span>
+              <span className="experience-entry-kind">INTERNSHIP</span>
+              <span className="experience-entry-date">
                 {experience.duration}
               </span>
             </div>
 
-            <div className="experience-location">
-              <MapPin size={15} aria-hidden="true" />
-              {experience.location}
-            </div>
+            <article className="experience-entry-card">
+              <span className="experience-entry-marker" aria-hidden="true" />
+              <div className="experience-entry-topline">
+                <span>PROFESSIONAL JOURNEY</span>
+                <span>{experience.number} / 03</span>
+              </div>
 
-            <ul className="experience-responsibilities">
-              {experience.responsibilities.map((responsibility) => (
-                <li key={responsibility}>{responsibility}</li>
-              ))}
-            </ul>
+              <h3>{experience.position}</h3>
+              <p className="experience-entry-company">{experience.company}</p>
 
-            <div className="experience-technologies">
-              {experience.technologies.map((technology) => (
-                <span key={technology}>{technology}</span>
-              ))}
-            </div>
-          </motion.article>
+              <p className="experience-entry-location">
+                <MapPin size={14} aria-hidden="true" />
+                {experience.location}
+                <span aria-hidden="true">·</span>
+                <CalendarDays size={14} aria-hidden="true" />
+                <span className="experience-entry-mobile-date">
+                  {experience.duration}
+                </span>
+              </p>
+
+              <ul className="experience-entry-responsibilities">
+                {experience.responsibilities.map((responsibility) => (
+                  <li key={responsibility}>{responsibility}</li>
+                ))}
+              </ul>
+
+              <ul
+                className="experience-entry-technologies"
+                aria-label="Technologies used"
+              >
+                {experience.technologies.map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            </article>
+          </motion.li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

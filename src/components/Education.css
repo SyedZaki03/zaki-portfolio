@@ -1,0 +1,389 @@
+.academic-journey {
+  position: relative;
+  isolation: isolate;
+  padding-top: 112px;
+  padding-bottom: 132px;
+  overflow: clip;
+}
+
+.academic-journey::before {
+  position: absolute;
+  top: 12%;
+  right: -17%;
+  z-index: -1;
+  width: min(56vw, 700px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-secondary) 8%, transparent), transparent 68%);
+  content: "";
+  pointer-events: none;
+}
+
+.academic-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.62fr);
+  align-items: end;
+  gap: 34px;
+  margin-bottom: 46px;
+}
+
+.academic-heading-copy {
+  min-width: 0;
+}
+
+.academic-heading h2 {
+  margin-top: 19px;
+}
+
+.academic-heading > p {
+  max-width: 420px;
+}
+
+.academic-card {
+  width: min(1060px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 20%, var(--border));
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 2% 100%, color-mix(in srgb, var(--accent-secondary) 8%, transparent), transparent 44%),
+    color-mix(in srgb, var(--surface) 96%, transparent);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.08);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.academic-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.academic-card-topline > span:last-child {
+  color: var(--accent-secondary);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.academic-card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 60px);
+  padding-top: 29px;
+}
+
+.academic-copy {
+  min-width: 0;
+}
+
+.academic-card-index {
+  color: var(--accent-secondary);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.academic-copy h3 {
+  margin-top: 15px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.065em;
+}
+
+.academic-copy h3 span {
+  display: block;
+  color: var(--accent-secondary);
+}
+
+.academic-institution {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.academic-institution svg {
+  flex: 0 0 auto;
+  color: var(--accent-secondary);
+}
+
+.academic-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  margin-top: 27px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.academic-details > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.academic-details dt {
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.academic-details dd {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.academic-details dd svg {
+  flex: 0 0 auto;
+  color: var(--accent-secondary);
+}
+
+.academic-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #22c55e;
+}
+
+[data-theme="light"] .academic-status {
+  color: #15803d;
+}
+
+.academic-status::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.academic-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 290px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 25%, var(--border));
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 48%, color-mix(in srgb, var(--accent-secondary) 12%, transparent), transparent 55%),
+    color-mix(in srgb, var(--background) 48%, var(--surface));
+}
+
+.academic-visual::before {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent-secondary) 7%, transparent) 1px, transparent 1px);
+  background-size: 30px 30px;
+  content: "";
+  mask-image: linear-gradient(to bottom, #000, transparent 90%);
+  pointer-events: none;
+}
+
+.academic-visual-orbit,
+.academic-visual-ring {
+  position: absolute;
+  width: 67%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 28%, transparent);
+  border-radius: 50%;
+}
+
+.academic-visual-orbit {
+  width: 84%;
+  aspect-ratio: 1.5;
+  transform: rotate(-28deg);
+}
+
+.academic-visual-ring {
+  box-shadow:
+    0 0 0 20px color-mix(in srgb, var(--accent-secondary) 3%, transparent),
+    0 0 0 40px color-mix(in srgb, var(--accent) 3%, transparent);
+}
+
+.academic-visual-cap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 122px;
+  height: 122px;
+  border: 1px solid color-mix(in srgb, var(--accent-secondary) 48%, var(--border));
+  border-radius: 32px;
+  color: var(--accent-secondary);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow:
+    0 0 42px color-mix(in srgb, var(--accent-secondary) 15%, transparent),
+    inset 0 0 25px color-mix(in srgb, var(--accent-secondary) 6%, transparent);
+}
+
+.academic-visual-label {
+  position: absolute;
+  bottom: 18px;
+  z-index: 1;
+  color: var(--muted);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.academic-visual-cross {
+  position: absolute;
+  z-index: 1;
+  width: 9px;
+  height: 9px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 1px 9px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 9px 1px no-repeat;
+  opacity: 0.75;
+}
+
+.academic-cross-one {
+  top: 21%;
+  left: 19%;
+}
+
+.academic-cross-two {
+  right: 17%;
+  bottom: 26%;
+}
+
+@media (hover: hover) {
+  .academic-card:hover {
+    border-color: color-mix(in srgb, var(--accent-secondary) 42%, var(--border));
+    box-shadow: 0 20px 52px color-mix(in srgb, var(--accent-secondary) 8%, transparent);
+  }
+}
+
+@media (max-width: 900px) {
+  .academic-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.78fr);
+    gap: 24px;
+  }
+
+  .academic-heading h2 {
+    font-size: clamp(3.8rem, 8vw, 5.5rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .academic-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .academic-visual {
+    min-height: 250px;
+  }
+}
+
+@media (max-width: 650px) {
+  .academic-journey {
+    padding-top: 88px;
+    padding-bottom: 100px;
+  }
+
+  .academic-heading {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 33px;
+  }
+
+  .academic-heading h2 {
+    font-size: clamp(3.5rem, 13vw, 5rem);
+  }
+
+  .academic-heading > p {
+    justify-self: start;
+    max-width: 500px;
+    margin: 0;
+    font-size: 0.87rem;
+  }
+
+  .academic-eyebrow {
+    font-size: 0.57rem;
+    letter-spacing: 0.12em;
+  }
+
+  .academic-card {
+    padding: 21px 18px;
+    border-radius: 17px;
+  }
+
+  .academic-card-topline {
+    font-size: 0.51rem;
+  }
+
+  .academic-card-content {
+    gap: 24px;
+    padding-top: 22px;
+  }
+
+  .academic-copy h3 {
+    font-size: clamp(1.75rem, 8vw, 2.45rem);
+  }
+
+  .academic-institution {
+    margin-top: 17px;
+    font-size: 0.87rem;
+  }
+
+  .academic-details {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 23px;
+    padding-top: 17px;
+  }
+
+  .academic-details > div {
+    grid-template-columns: minmax(78px, 0.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  .academic-visual {
+    min-height: 215px;
+    border-radius: 14px;
+  }
+
+  .academic-visual-cap {
+    width: 102px;
+    height: 102px;
+    border-radius: 27px;
+  }
+
+  .academic-visual-cap svg {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .academic-card {
+    transition: none;
+  }
+}

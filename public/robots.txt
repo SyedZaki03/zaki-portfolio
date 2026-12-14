@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zaki-portfolio-ruddy.vercel.app/sitemap.xml

@@ -283,7 +283,7 @@ export default function Projects() {
             </div>
 
             <div className="project-card-bottom">
-              <span>SYED M. ZAKI UL HASSAN</span>
+              <span>SYED ZAKI UL HASSAN</span>
               <span>
                 PROJECT {project.number} <i>/</i> {projectCount}
               </span>

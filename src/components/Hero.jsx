@@ -51,7 +51,7 @@ export default function Hero() {
       <div className="hero-layout container">
         <div className="hero-content">
           <motion.div className="hero-identity" {...revealProps(0.08)}>
-            <span className="hero-name">SYED M. ZAKI UL HASSAN</span>
+            <span className="hero-name">SYED ZAKI UL HASSAN</span>
             <span className="hero-tag">
               <span className="status-dot" />
               AI &amp; FULL-STACK DEVELOPER

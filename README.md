@@ -1,6 +1,8 @@
-# Syed M. Zaki Ul Hassan - Portfolio
+# Syed Zaki Ul Hassan - Portfolio
 
-A personal portfolio for an AI and Full-Stack Developer. The site is built with
+[Live portfolio](https://zaki-portfolio-ruddy.vercel.app/) · [GitHub](https://github.com/SyedZaki03) · [LinkedIn](https://www.linkedin.com/in/syedzakiulhassan)
+
+A personal portfolio for an AI & Full-Stack Developer. The site is built with
 React and Vite and includes interactive Three.js scenes, responsive sections,
 and a persistent dark/light theme.
 

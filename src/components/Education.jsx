@@ -2,11 +2,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Building2, GraduationCap, MapPin } from "lucide-react";
 import "./Education.css";
 
-function revealProps(reducedMotion, delay = 0, distance = 24) {
+function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: distance },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: {
@@ -40,7 +40,7 @@ export default function Education() {
 
       <motion.article
         className="academic-card"
-        {...revealProps(reducedMotion, 0.08, 28)}
+        {...revealProps(reducedMotion, 0.08)}
         whileHover={reducedMotion ? undefined : { y: -3 }}
       >
         <div className="academic-card-topline">

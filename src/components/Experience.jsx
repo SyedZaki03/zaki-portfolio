@@ -41,11 +41,11 @@ const experiences = [
   },
 ];
 
-function revealProps(reducedMotion, delay = 0, distance = 24) {
+function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: distance },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: {
@@ -87,7 +87,7 @@ export default function Experience() {
           <motion.li
             className="experience-entry"
             key={experience.company}
-            {...revealProps(reducedMotion, index * 0.1, 24)}
+            {...revealProps(reducedMotion, index * 0.1)}
             whileHover={reducedMotion ? undefined : { y: -3 }}
           >
             <div className="experience-entry-meta">

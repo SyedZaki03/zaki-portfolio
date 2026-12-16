@@ -62,8 +62,10 @@ The production build is written to `dist/`.
 
 Use `npm run build` as the build command and `dist` as the output directory.
 The Vite multi-page build includes the homepage and all three project entry
-pages. `vercel.json` rewrites the slashless project URLs to their corresponding
-static HTML files; directory index files also serve the trailing-slash URLs.
+pages. A post-build React prerender step renders each page into its existing
+HTML root; the browser hydrates that markup with `hydrateRoot`. `vercel.json`
+rewrites the slashless project URLs to their corresponding static HTML files;
+directory index files also serve the trailing-slash URLs.
 
 Each project HTML entry contains its own title, description, canonical URL,
 Open Graph and Twitter metadata, and JSON-LD before JavaScript runs. The

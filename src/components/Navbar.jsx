@@ -13,11 +13,11 @@ const links = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ isHomePage = false }) {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
-  const homePrefix = window.location.pathname === "/" ? "" : "/";
+  const homePrefix = isHomePage ? "" : "/";
 
   const closeMenu = (deferFocus = false) => {
     setMenuOpen(false);

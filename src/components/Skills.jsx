@@ -54,11 +54,11 @@ const skillGroups = [
   },
 ];
 
-function revealProps(reducedMotion, delay = 0, distance = 24) {
+function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: distance },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: {
@@ -128,7 +128,7 @@ export default function Skills() {
             <motion.article
               className={`skills-tile skills-tile-${group.slug}`}
               key={group.slug}
-              {...revealProps(reducedMotion, index * 0.07, 22)}
+              {...revealProps(reducedMotion, index * 0.07)}
               whileHover={reducedMotion ? undefined : { y: -4 }}
             >
               <div className="skills-tile-top">
@@ -172,7 +172,7 @@ export default function Skills() {
 
       <motion.div
         className="skills-learning"
-        {...revealProps(reducedMotion, 0.08, 20)}
+        {...revealProps(reducedMotion, 0.08)}
       >
         <div className="skills-learning-copy">
           <span className="skills-learning-eyebrow">

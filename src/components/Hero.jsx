@@ -35,7 +35,7 @@ export default function Hero() {
     reducedMotion
       ? {}
       : {
-          initial: { opacity: 0, y: 22, filter: "blur(7px)" },
+          initial: false,
           animate: { opacity: 1, y: 0, filter: "blur(0px)" },
           transition: {
             duration: 0.75,

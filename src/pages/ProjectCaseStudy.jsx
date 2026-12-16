@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import Navbar from "../components/Navbar";
+import RelatedProjects from "../components/RelatedProjects";
 import { ProjectVisual } from "../components/Projects";
 import { caseStudies } from "../data/caseStudies";
 import { projects } from "../data/projects";
@@ -10,7 +11,7 @@ function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: 22 },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: { duration: 0.65, delay, ease: [0.2, 0.7, 0.25, 1] },
@@ -238,6 +239,8 @@ export default function ProjectCaseStudy({ slug }) {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </motion.section>
+
+            <RelatedProjects currentSlug={project.slug} />
           </div>
         </div>
       </main>

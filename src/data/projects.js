@@ -3,6 +3,7 @@ import { BrainCircuit, Bot, CarFront } from "lucide-react";
 export const projects = [
   {
     number: "01",
+    slug: "acina",
     name: "ACINA",
     subtitle: "AI CONTRACT INTELLIGENCE AND NEGOTIATION ASSISTANT",
     category: "AI / FULL-STACK",
@@ -22,19 +23,22 @@ export const projects = [
     featured: "CONTRACT INTELLIGENCE",
     visualLabel: "PDF EXTRACTION / BERT CLASSIFICATION / GROQ CHAT",
     github: "https://github.com/SyedZaki03/ACINA",
-    caseStudy: "/projects/acina/",
+    caseStudy: "/projects/acina",
   },
   {
     number: "02",
+    slug: "jarvis",
     name: "JARVIS",
     subtitle: "AI-POWERED PERSONAL ASSISTANT",
     category: "AI / AUTOMATION",
     description:
-      "A local-first Windows assistant connecting a React dashboard and FastAPI backend to Ollama. It brings together developer and computer tools, optional voice and vision, local memory, and approval-gated actions.",
+      "A local-first Windows assistant connecting a React and TypeScript dashboard and FastAPI backend to Ollama. It brings together developer and computer tools, optional voice and vision, local memory, and approval-gated actions.",
     technologies: [
       "Python",
       "FastAPI",
       "React",
+      "TypeScript",
+      "Vite",
       "Ollama",
       "Faster Whisper (optional)",
       "MongoDB (optional)",
@@ -44,9 +48,11 @@ export const projects = [
     featured: "LOCAL-FIRST AI",
     visualLabel: "OLLAMA / LOCAL MEMORY / APPROVAL-GATED ACTIONS",
     github: "https://github.com/SyedZaki03/JARVIS",
+    caseStudy: "/projects/jarvis",
   },
   {
     number: "03",
+    slug: "car-rental",
     name: "Car Rental System",
     subtitle: "MERN CAR RENTAL APPLICATION",
     category: "FULL-STACK DEVELOPMENT",
@@ -65,5 +71,6 @@ export const projects = [
     featured: "MERN STACK",
     visualLabel: "CARS / USERS / BOOKINGS",
     github: "https://github.com/SyedZaki03/Car-Rental-System",
+    caseStudy: "/projects/car-rental",
   },
 ];

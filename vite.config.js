@@ -16,6 +16,8 @@ export default defineConfig({
       input: {
         main: resolve(projectRoot, 'index.html'),
         acina: resolve(projectRoot, 'projects/acina/index.html'),
+        jarvis: resolve(projectRoot, 'projects/jarvis/index.html'),
+        carRental: resolve(projectRoot, 'projects/car-rental/index.html'),
       },
       output: {
         // Keep Three's two large modules in separate, lazy-loaded vendor chunks.

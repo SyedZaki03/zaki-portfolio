@@ -177,10 +177,9 @@ export default function AcinaCaseStudy() {
                 <SectionHeading eyebrow="03 / APPROACH" title="Proposed solution" />
                 <p>
                   The documented implementation combines a React dashboard and
-                  Express API with contract text extraction, persistence, BERT
-                  classification, and a Groq-powered contract chat. These are
-                  presented as project components; undocumented runtime
-                  behavior is not inferred.
+                  Express API. It extracts text from uploaded PDFs, classifies
+                  it with BERT, and saves analysis records in MongoDB; Groq is
+                  used for contract-context chat and explanations.
                 </p>
               </motion.section>
             </div>
@@ -247,8 +246,9 @@ export default function AcinaCaseStudy() {
                 ))}
               </div>
               <p className="acina-caption">
-                Component overview based on the project description; exact
-                runtime connections are not documented.
+                PDF analysis flows from upload through pdf-parse text extraction
+                and BERT classification to MongoDB persistence. Groq powers
+                contract-context chat and explanations.
               </p>
             </motion.section>
 
@@ -260,10 +260,13 @@ export default function AcinaCaseStudy() {
               >
                 <SectionHeading eyebrow="07 / AI & ML" title="AI/ML implementation" />
                 <p>
-                  The project summary identifies BERT-based classification and
-                  Groq-powered contract chat. It does not specify a BERT
-                  version, training data, prompts, or evaluation results; no
-                  accuracy or performance claims are made here.
+                  The repository contains prompt text for the Groq chat and
+                  explanation flows, but does not document a named BERT
+                  checkpoint, training data, or evaluation results. BERT
+                  inference requires compatible model weights supplied
+                  separately; those weights are not included in the public
+                  repository. PDF text extraction uses pdf-parse; OCR for
+                  scanned or image-only PDFs is not guaranteed.
                 </p>
               </motion.section>
 

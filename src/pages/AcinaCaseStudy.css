@@ -245,7 +245,7 @@
 
 .acina-overview-note p {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   line-height: 1.7;
 }
 
@@ -295,7 +295,7 @@
 .acina-feature-card p {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 0.77rem;
+  font-size: 0.88rem;
   line-height: 1.7;
 }
 
@@ -349,7 +349,7 @@
 .acina-caption {
   margin-top: 14px;
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   line-height: 1.7;
 }
 

@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/projects/acina",
+      "destination": "/projects/acina/index.html"
+    },
+    {
+      "source": "/projects/acina/",
+      "destination": "/projects/acina/index.html"
+    },
+    {
+      "source": "/projects/jarvis",
+      "destination": "/projects/jarvis/index.html"
+    },
+    {
+      "source": "/projects/jarvis/",
+      "destination": "/projects/jarvis/index.html"
+    },
+    {
+      "source": "/projects/car-rental",
+      "destination": "/projects/car-rental/index.html"
+    },
+    {
+      "source": "/projects/car-rental/",
+      "destination": "/projects/car-rental/index.html"
+    }
+  ]
+}

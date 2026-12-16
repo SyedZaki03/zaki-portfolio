@@ -17,6 +17,7 @@ export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const homePrefix = window.location.pathname === "/" ? "" : "/";
 
   const closeMenu = (deferFocus = false) => {
     setMenuOpen(false);
@@ -35,7 +36,7 @@ export default function Navbar() {
         if (event.key === "Escape" && menuOpen) closeMenu();
       }}
     >
-      <a href="#home" className="logo">
+      <a href={`${homePrefix}#home`} className="logo">
         SYED ZAKI UL HASSAN<span>.</span>
       </a>
 
@@ -47,7 +48,7 @@ export default function Navbar() {
         {links.map((link) => (
           <a
             key={link.label}
-            href={link.href}
+            href={`${homePrefix}${link.href}`}
             onClick={() => {
               if (menuOpen) closeMenu(true);
             }}

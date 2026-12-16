@@ -1,0 +1,518 @@
+.acina-case-study {
+  position: relative;
+  min-height: 100vh;
+  padding: 126px 0 90px;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 34%),
+    radial-gradient(ellipse at 8% 52%, color-mix(in srgb, var(--accent-secondary) 7%, transparent), transparent 32%);
+}
+
+.acina-case-study::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--muted) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--muted) 5%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  content: "";
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 4%, transparent 76%);
+  pointer-events: none;
+}
+
+.acina-page-container {
+  position: relative;
+  z-index: 1;
+  width: min(1160px, 90%);
+  margin-inline: auto;
+}
+
+.acina-breadcrumbs {
+  margin-bottom: 32px;
+}
+
+.acina-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.acina-breadcrumbs li + li::before {
+  margin-right: 10px;
+  color: var(--border);
+  content: "/";
+}
+
+.acina-breadcrumbs a {
+  transition: color 0.2s ease;
+}
+
+.acina-breadcrumbs a:hover,
+.acina-breadcrumbs a:focus-visible {
+  color: var(--accent);
+}
+
+.acina-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(350px, 0.96fr);
+  align-items: center;
+  gap: clamp(30px, 5vw, 72px);
+  padding: 22px 0 72px;
+}
+
+.acina-hero-copy {
+  min-width: 0;
+}
+
+.acina-project-label,
+.acina-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+}
+
+.acina-project-label > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.acina-hero h1 {
+  max-width: 720px;
+  margin-top: 23px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(3rem, 6vw, 5.7rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+}
+
+.acina-hero-description {
+  max-width: 620px;
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: clamp(0.94rem, 1.2vw, 1.04rem);
+  line-height: 1.85;
+}
+
+.acina-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 28px;
+}
+
+.acina-button {
+  display: inline-flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+.acina-button:hover {
+  transform: translateY(-2px);
+}
+
+.acina-button-primary {
+  color: #07111e;
+  background: linear-gradient(105deg, var(--accent), var(--accent-secondary));
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+[data-theme="light"] .acina-button-primary {
+  color: #fff;
+}
+
+.acina-button-primary:hover {
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.acina-button-secondary {
+  border-color: var(--border);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+}
+
+.acina-button-secondary:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+
+.acina-hero-art {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, var(--project-glow) 24%, var(--border));
+  border-radius: 23px;
+  background: color-mix(in srgb, var(--surface) 66%, transparent);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.16);
+}
+
+.acina-hero-art .project-visual {
+  min-height: 390px;
+}
+
+.acina-case-study-content {
+  display: grid;
+  gap: 26px;
+}
+
+.acina-content-section,
+.acina-copy-card,
+.acina-repository-card {
+  min-width: 0;
+  padding: clamp(23px, 4vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--accent) 5%, transparent), transparent 44%),
+    color-mix(in srgb, var(--surface) 91%, transparent);
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.08);
+}
+
+.acina-section-heading {
+  max-width: 780px;
+}
+
+.acina-section-heading h2,
+.acina-repository-card h2 {
+  margin-top: 11px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.acina-section-heading > p,
+.acina-copy-card > p,
+.acina-repository-card > div > p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.85;
+}
+
+.acina-overview-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.55fr);
+  align-items: center;
+  gap: 34px;
+}
+
+.acina-overview-section .acina-section-heading > p {
+  font-size: 1rem;
+}
+
+.acina-overview-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  border-radius: 13px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+
+.acina-overview-note svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.acina-overview-note p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.acina-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.acina-copy-card {
+  padding: clamp(23px, 3vw, 34px);
+}
+
+.acina-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 27px;
+}
+
+.acina-feature-card {
+  min-width: 0;
+  padding: 20px 17px;
+  border: 1px solid color-mix(in srgb, var(--project-glow) 20%, var(--border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--project-glow) 4%, var(--surface));
+}
+
+.acina-feature-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--project-glow) 27%, var(--border));
+  border-radius: 10px;
+  color: var(--project-glow);
+  background: color-mix(in srgb, var(--project-glow) 9%, var(--surface));
+}
+
+.acina-feature-card h3 {
+  margin-top: 18px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.acina-feature-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.acina-tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.acina-tech-list li {
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--project-glow) 24%, var(--border));
+  border-radius: 8px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--project-glow) 5%, var(--surface));
+  font-size: 0.78rem;
+}
+
+.acina-architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.acina-architecture-card {
+  min-height: 125px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+}
+
+.acina-architecture-card > span {
+  color: var(--project-glow);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.acina-architecture-card p {
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.acina-caption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.acina-repository-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-color: color-mix(in srgb, var(--project-glow) 26%, var(--border));
+  background:
+    radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--project-glow) 10%, transparent), transparent 52%),
+    color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.acina-repository-card h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.acina-footer {
+  display: flex;
+  width: min(1160px, 90%);
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 0 auto;
+  padding: 25px 0 32px;
+  border-top: 1px solid var(--border);
+}
+
+.acina-footer .logo {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.acina-footer .logo span {
+  color: var(--accent);
+}
+
+.acina-footer > a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  transition: color 0.2s ease;
+}
+
+.acina-footer > a:last-child:hover,
+.acina-footer > a:last-child:focus-visible {
+  color: var(--accent);
+}
+
+@media (max-width: 1000px) {
+  .acina-feature-grid,
+  .acina-architecture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .acina-hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .acina-hero-copy {
+    max-width: 740px;
+  }
+
+  .acina-hero-art {
+    width: min(100%, 620px);
+    justify-self: center;
+  }
+
+  .acina-overview-section {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+}
+
+@media (max-width: 650px) {
+  .acina-case-study {
+    padding-top: 108px;
+    padding-bottom: 65px;
+  }
+
+  .acina-page-container,
+  .acina-footer {
+    width: min(100% - 32px, 560px);
+  }
+
+  .acina-breadcrumbs {
+    margin-bottom: 23px;
+  }
+
+  .acina-hero {
+    padding: 14px 0 40px;
+  }
+
+  .acina-hero h1 {
+    font-size: clamp(2.65rem, 11vw, 4.2rem);
+  }
+
+  .acina-hero-art .project-visual {
+    min-height: 320px;
+  }
+
+  .acina-two-column {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .acina-case-study-content {
+    gap: 18px;
+  }
+
+  .acina-content-section,
+  .acina-copy-card,
+  .acina-repository-card {
+    padding: 22px;
+    border-radius: 17px;
+  }
+
+  .acina-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .acina-feature-card {
+    padding: 16px 13px;
+  }
+
+  .acina-repository-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .acina-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 390px) {
+  .acina-feature-grid,
+  .acina-architecture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .acina-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .acina-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acina-button,
+  .acina-breadcrumbs a,
+  .acina-footer > a:last-child {
+    transition-duration: 0.01ms;
+  }
+}

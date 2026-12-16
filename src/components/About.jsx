@@ -1,5 +1,5 @@
 import { lazy, Suspense, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import {
   BrainCircuit,
   Code2,

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, MapPin } from "lucide-react";
 import "./Experience.css";
 

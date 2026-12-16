@@ -8,11 +8,11 @@ import {
 import { projects } from "../data/projects";
 import "./Projects.css";
 
-function revealProps(reducedMotion, delay = 0, distance = 24) {
+function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: distance },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: {
@@ -161,7 +161,7 @@ export default function Projects() {
             className={`project-card project-${project.theme}${index % 2 ? " project-card-reverse" : ""}`}
             key={project.number}
             onPointerMove={updateSpotlight}
-            {...revealProps(reducedMotion, index * 0.08, 26)}
+            {...revealProps(reducedMotion, index * 0.08)}
             whileHover={reducedMotion ? undefined : { y: -4 }}
           >
             <div className="project-card-top">
@@ -236,7 +236,7 @@ export default function Projects() {
 
       <motion.div
         className="projects-ending"
-        {...revealProps(reducedMotion, 0.08, 24)}
+        {...revealProps(reducedMotion, 0.08)}
       >
         <span className="section-label">MORE TO COME</span>
         <h3>

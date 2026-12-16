@@ -29,11 +29,11 @@ const socialLinks = [
   },
 ];
 
-function revealProps(reducedMotion, delay = 0, distance = 24) {
+function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: distance },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: {
@@ -101,7 +101,7 @@ export default function Contact() {
       <div className="contact-cinematic-layout">
         <motion.div
           className="contact-email-panel"
-          {...revealProps(reducedMotion, 0.08, 26)}
+          {...revealProps(reducedMotion, 0.08)}
           whileHover={reducedMotion ? undefined : { y: -3 }}
         >
           <div className="contact-panel-topline">
@@ -163,7 +163,7 @@ export default function Contact() {
         <motion.aside
           className="contact-channel-list"
           aria-label="Other ways to connect"
-          {...revealProps(reducedMotion, 0.16, 24)}
+          {...revealProps(reducedMotion, 0.16)}
         >
           {socialLinks.map((link, index) => {
             const Icon = link.icon;
@@ -176,7 +176,7 @@ export default function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${link.label}: ${link.value} (opens in a new tab)`}
-                {...revealProps(reducedMotion, index * 0.07, 16)}
+                {...revealProps(reducedMotion, index * 0.07)}
                 whileHover={reducedMotion ? undefined : { x: 3 }}
               >
                 <span className="contact-channel-icon">
@@ -210,7 +210,7 @@ export default function Contact() {
 
       <motion.div
         className="contact-signoff"
-        {...revealProps(reducedMotion, 0.12, 18)}
+        {...revealProps(reducedMotion, 0.12)}
       >
         <p>Have an opportunity or an idea?</p>
         <a href={`mailto:${emailAddress}`}>

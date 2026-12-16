@@ -10,6 +10,7 @@ import {
   MessageSquareText,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
+import RelatedProjects from "../components/RelatedProjects";
 import { ProjectVisual } from "../components/Projects";
 import { projects } from "../data/projects";
 import "./AcinaCaseStudy.css";
@@ -57,7 +58,7 @@ function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: 22 },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.16 },
     transition: { duration: 0.65, delay, ease: [0.2, 0.7, 0.25, 1] },
@@ -308,6 +309,8 @@ export default function AcinaCaseStudy() {
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </motion.section>
+
+            <RelatedProjects currentSlug="acina" />
           </div>
         </div>
       </main>

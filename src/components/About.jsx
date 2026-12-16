@@ -54,11 +54,11 @@ const orbitItems = [
   { label: "WEB", icon: Globe, className: "orbit-web" },
 ];
 
-function revealProps(reducedMotion, delay = 0, distance = 24) {
+function revealProps(reducedMotion, delay = 0) {
   if (reducedMotion) return { initial: false };
 
   return {
-    initial: { opacity: 0, y: distance },
+    initial: false,
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true, amount: 0.18 },
     transition: {
@@ -106,7 +106,7 @@ export default function About() {
       <div className="about-vibe-hero">
         <motion.article
           className="about-vibe-intro"
-          {...revealProps(reducedMotion, 0.04, 30)}
+          {...revealProps(reducedMotion, 0.04)}
         >
           <div className="about-intro-top">
             <span>01 / DEVELOPER PROFILE</span>
@@ -169,7 +169,7 @@ export default function About() {
         <motion.div
           ref={sceneRef}
           className="about-vibe-visual"
-          {...revealProps(reducedMotion, 0.12, 24)}
+          {...revealProps(reducedMotion, 0.12)}
         >
           <div className="about-visual-top">
             <span>CREATIVE ENGINEERING</span>
@@ -247,7 +247,7 @@ export default function About() {
             <motion.article
               className="about-vibe-card"
               key={item.title}
-              {...revealProps(reducedMotion, index * 0.08, 28)}
+              {...revealProps(reducedMotion, index * 0.08)}
               whileHover={reducedMotion ? undefined : { y: -5 }}
             >
               <div className="about-vibe-card-top">

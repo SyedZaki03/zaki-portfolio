@@ -1,5 +1,9 @@
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+
+const projectRoot = fileURLToPath(new URL('.', import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -9,6 +13,10 @@ export default defineConfig({
   },
   build: {
     rolldownOptions: {
+      input: {
+        main: resolve(projectRoot, 'index.html'),
+        acina: resolve(projectRoot, 'projects/acina/index.html'),
+      },
       output: {
         // Keep Three's two large modules in separate, lazy-loaded vendor chunks.
         codeSplitting: {

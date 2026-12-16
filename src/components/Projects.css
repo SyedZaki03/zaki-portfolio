@@ -272,6 +272,7 @@
 
 .project-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
   margin-top: 23px;
@@ -313,6 +314,26 @@
 }
 
 .primary-project-link:focus-visible {
+  outline-color: var(--project-glow);
+}
+
+.secondary-project-link {
+  border-color: color-mix(in srgb, var(--project-glow) 36%, var(--border));
+  color: var(--text);
+  background: color-mix(in srgb, var(--project-glow) 7%, var(--surface));
+  transition:
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    transform 0.22s ease;
+}
+
+.secondary-project-link:hover {
+  border-color: color-mix(in srgb, var(--project-glow) 64%, var(--border));
+  background: color-mix(in srgb, var(--project-glow) 13%, var(--surface));
+  transform: translateY(-2px);
+}
+
+.secondary-project-link:focus-visible {
   outline-color: var(--project-glow);
 }
 

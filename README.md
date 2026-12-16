@@ -31,5 +31,6 @@ The production build is written to `dist/`.
 
 Deploy the project with a static host that supports Vite. Use `npm run build`
 as the build command and `dist` as the output directory. The portfolio uses
-in-page anchor navigation and does not require server-side routes or
-environment variables.
+in-page anchor navigation on the homepage and builds the ACINA case study as a
+separate static page at `/projects/acina/`. Both HTML entries are included in
+the Vite production build.

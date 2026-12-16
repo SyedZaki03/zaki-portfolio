@@ -1,6 +1,6 @@
 
 import { lazy, Suspense, useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -28,7 +28,7 @@ const socialLinks = [
 export default function Hero() {
   const sceneRef = useRef(null);
   const sceneInView = useInView(sceneRef, { margin: "120px" });
-  const sceneReady = useIdleOnVisible(sceneInView);
+  const sceneReady = useIdleOnVisible(sceneInView, 1000);
   const reducedMotion = useReducedMotion();
 
   const revealProps = (delay = 0) =>

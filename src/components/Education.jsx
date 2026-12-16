@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { Building2, GraduationCap, MapPin } from "lucide-react";
 import "./Education.css";
 
